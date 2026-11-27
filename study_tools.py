@@ -94,33 +94,3 @@ def notes_quiz():
             if not state.quiz_cards:
                 st.warning("Add a few complete sentences or definitions so there’s enough material for questions.")
     cards = state.get("quiz_cards", [])
-    if not cards:
-        return
-    index = state.quiz_index
-    if index == len(cards):
-        st.success(f"Practice complete. You recalled {state.quiz_recalled} of {len(cards)} answers.")
-        if st.button("Practise again"):
-            state.update(quiz_index=0, quiz_recalled=0, quiz_revealed=False)
-            st.rerun()
-        return
-    st.progress(index / len(cards), text=f"Question {index + 1} of {len(cards)}")
-    prompt, answer = cards[index]
-    st.text(prompt)
-    if not state.quiz_revealed:
-        with st.form("answer_form", clear_on_submit=True):
-            response = st.text_input("Your answer")
-            if st.form_submit_button("Reveal answer"):
-                if response.strip():
-                    state.quiz_revealed = True
-                    state.quiz_response = response.strip()
-                    st.rerun()
-                st.info("Try an answer before revealing it.")
-    else:
-        st.text(f"Your answer: {state.quiz_response}")
-        st.text(f"From your notes: {answer}")
-        for column, label, recalled in zip(st.columns(2), ["I got it", "Needs practice"], [1, 0]):
-            if column.button(label):
-                state.quiz_recalled += recalled
-                state.quiz_index += 1
-                state.quiz_revealed = False
-                st.rerun()
