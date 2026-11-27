@@ -10,6 +10,7 @@ import pandas as pd
 import streamlit as st
 
 from study_data import SUBJECTS, build_demo, merge_backup, read_backup, summarise, to_csv, weekly_activity
+from study_tools import focus_timer, notes_quiz
 
 st.set_page_config(page_title="LearnTrack · Your study space", page_icon="📚", layout="wide")
 st.markdown(f"<style>{Path(__file__).with_name('style.css').read_text()}</style>", unsafe_allow_html=True)
@@ -19,6 +20,13 @@ for key, value in {"logs": [], "daily_goal": 60, "demo_mode": False, "timezone":
         st.session_state[key] = value
 
 today = datetime.now(ZoneInfo(st.session_state.timezone)).date()
+page = st.radio("Study space", ["Dashboard", "Focus timer", "Notes and practice"], horizontal=True, label_visibility="collapsed")
+if page == "Focus timer":
+    focus_timer()
+    st.stop()
+if page == "Notes and practice":
+    notes_quiz()
+    st.stop()
 preview = st.session_state.demo_mode
 logs = build_demo(today) if preview else st.session_state.logs
 stats = summarise(logs, today)
