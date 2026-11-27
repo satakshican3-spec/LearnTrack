@@ -1,16 +1,27 @@
-# LearnTrack 8-12
-**A data-driven study tracking and grade prediction app for Canadian students.**
+# LearnTrack
 
-LearnTrack is a free app designed to help students master their academic goals. Built with Python and Streamlit, it features a focus timer and a grade predictor to help students on their journey to top-tier universities.
+A calm, mobile-friendly study dashboard built with Python and Streamlit.
 
-## Features
-- Focus Timer: Maximize study efficiency.
-- Grade Predictor: Calculate needed scores for finals.
-- Progress Tracking: Monitor study minutes for all subjects.
+- Log study sessions by subject, date, and minutes.
+- Set a daily goal and watch your weekly activity take shape.
+- Earn 100 XP per study hour and a new level every 500 XP.
+- Track consecutive study days, subject balance, and recent sessions.
+- Explore sample data without replacing your own history.
+- Download and restore a CSV backup of your study history.
 
-## Tech Stack
-- Language: Python
-- Framework: Streamlit
+Study history and preferences live in the current Streamlit session. There is no shared database or account system; download a backup before leaving and restore it on your next visit. A streak stays active if you studied today or yesterday, and ends after a missed day.
 
----
-Launch the app here: https://streamlit.app
+## Run locally
+
+```sh
+pip install -r requirements.txt
+streamlit run app.py
+```
+
+## Check the app
+
+```sh
+python -m unittest discover -s tests -v
+```
+
+Streamlit Community Cloud entry point: `app.py` on the `main` branch.
